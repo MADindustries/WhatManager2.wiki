@@ -3,3 +3,4 @@ I run WhatManager2 on Ubuntu. It should run on other Linux distributions, but I 
 * Sudo privileges on the machine.
 * A MySQL or a compatible database installed. A simple `sudo apt-get install mysql-server` should be OK.
 * Python 2.7+. Python 3 is not supported, but may be in the future. The OS probably already came with Python 2.7.x installed.
+* You'll need git if you want to clone the repo directly (recommended).
