@@ -5,6 +5,8 @@ This page will help you get started with WM core. What it will do after you comp
 * Monitor your user profile on What and display graphs based on that.
 * Keep a log of the events that happen on the torrents.
 
+The required steps are:
+
 1. Clone the GitHub repo in a directory of your choice. I use `/mnt/tank/lamp/django/WhatManager2` 22. `cd` inside.
 1. If you have transmission installed, skip this this step. Run `./setup_transmission-2.84.sh`. This will download and install a recent version of libevent needed by Transmission and Transmission 2.84.
 1. Run `./setup.sh`. This will make sure the required system packages are installed, the required python packages are installed and the media directory has the correct rights.
