@@ -4,4 +4,4 @@ Before you begin, be warned that initially this wasn't designed as a project to 
 
 ### Setting up WM
 * [[Initial System Setup]]
-* [[Installing WM]]
+* [[Installing WM Core]]
