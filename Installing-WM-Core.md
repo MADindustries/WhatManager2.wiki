@@ -10,3 +10,8 @@ This page will help you get started with WM core. What it will do after you comp
 1. Run `./setup.sh`. This will make sure the required system packages are installed, the required python packages are installed and the media directory has the correct rights.
 1. You have to create the SQL database. You can name it whatever you want, I use `what_manager2`. Make sure the collation is utf8_unicode_ci. A command that does that is `mysql -u root -p -e 'CREATE DATABASE what_manager2 COLLATE utf8_unicode_ci;'`
 1. Create the required tables and initialize the admin user account by running `./manage.py syncdb`.
+1. Open `./WhatManager2/settings.py`. You'll have to set up some main variables:
+   a. WHAT_USER_ID should be set to the id of your user on What.
+   b. WHAT_USERNAME should be your username on What.
+   c. WHAT_PASSWORD should be your password on What.
+1. You have to setup Apache to serve traffic from WhatManager2. You can either set it up at the root of your domain, in a subdomain or in a subfolder of an existing domain. If you host it at the root of a (sub)domain, then configuring Apache will be sufficient. If you host it in a subfolder, follow the step after this one to configure settings.py for that. A sample configuration for it at the root is:
