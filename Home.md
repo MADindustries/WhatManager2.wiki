@@ -9,3 +9,4 @@ Make sure you have at least minimal shell-fu and linux-fu. You'll need to know h
   * Optional: [[Configuring Transmission autostart]]
 * [[Users and Permissions]]
 * [[Userscripts: Configuring What.CD integration]]
+* [[Importing existing torrents in WM]]
