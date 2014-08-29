@@ -6,4 +6,5 @@ Make sure you have at least minimal shell-fu and linux-fu. You'll need to know h
 ### Setting up WM
 * [[Initial System Setup]]
 * [[Installing WM Core]]
+  * Optional: Configuring Transmission autostart
 * [[Users and Permissions]]
