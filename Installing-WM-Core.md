@@ -11,7 +11,7 @@ The required steps are:
 1. If you have transmission installed, skip this this step. Run `./setup_transmission-2.84.sh`. This will download and install a recent version of libevent needed by Transmission and Transmission 2.84.
 1. Run `./setup.sh`. This will make sure the required system packages are installed, the required python packages are installed and the media directory has the correct rights.
 1. You have to create the SQL database. You can name it whatever you want, I use `what_manager2`. Make sure the collation is utf8_unicode_ci. A command that does that is `mysql -u root -p -e 'CREATE DATABASE what_manager2 COLLATE utf8_unicode_ci;'`
-1. Create the required tables and initialize the admin user account by running `./manage.py syncdb`.
+1. Create the required tables and initialize the admin user account by running `./manage.py syncdb`. Respond yes and then enter your desired credentials.
 1. Open `./WhatManager2/settings.py`. You'll have to set up some main variables:
    a. WHAT_USER_ID should be set to the id of your user on What.
    b. WHAT_USERNAME should be your username on What.
