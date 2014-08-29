@@ -18,7 +18,8 @@ The required steps are:
    c. WHAT_PASSWORD should be your password on What.
    d. In the DB configuration, which is where it says `DATABASES = {` enter the name of the database (`what_manager2` by default), the user and the password for MySQL.
 1. You have to setup Apache to serve traffic from WhatManager2. You can either set it up at the root of your domain, in a subdomain or in a subfolder of an existing domain. If you host it at the root of a (sub)domain, then configuring Apache will be sufficient. If you want to host it in the subfolder, take a look here [[Hosting WM in a subfolder]]. A sample configuration for it at the root is (put this in your virtualhost directive):
-```
+   
+    ```
 Alias /static/admin /usr/local/lib/python2.7/dist-packages/django/contrib/admin/static/admin
 <Directory /usr/local/lib/python2.7/dist-packages/django/contrib/admin/static/admin>
     Require all granted
@@ -31,5 +32,5 @@ WSGIPassAuthorization On
 <Directory /mnt/tank/lamp/django/WhatManager2>
     Require all granted
 </Directory>
-```
-1. 
+   ```
+1. Fire up your browser and navigate to `/admin` on your Apache server. This is the admin panel. Go to `Home -> Download locations`. Create a download location. That's where your torrents will be downloaded. For zone enter `what.cd`, this is mandatory. For path enter anything you like, just make _sure_ the Apache/WSGI process can write there AND Transmission can write there. You can just chmod it to 777 if you are unsure. Check the "preferred" option. If you have more than one download location, your downloads will go to the preferred one.
