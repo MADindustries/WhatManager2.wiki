@@ -9,5 +9,5 @@ Make sure you have at least minimal shell-fu and linux-fu. You'll need to know h
   * Optional: [[Configuring Transmission autostart]]
   * Optional: [[Hosting WM in a subfolder]]
 * [[Users and Permissions]]
-* [[Userscripts: Configuring What.CD integration]]
+* [[Userscripts: Configuring What.CD integration]] _you should totally use this_
 * [[Importing existing torrents in WM]]
