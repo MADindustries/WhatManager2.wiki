@@ -13,13 +13,14 @@ The required steps are:
 1. Run `./setup.sh`. This will make sure the required system packages are installed, the required python packages are installed and the media directory has the correct rights.
 1. You have to create the SQL database. You can name it whatever you want, I use `what_manager2`. Make sure the collation is utf8_unicode_ci. A command that does that is `mysql -u root -p -e 'CREATE DATABASE what_manager2 COLLATE utf8_unicode_ci;'`
 1. Open `./WhatManager2/settings.py`. You'll have to set up some main variables:
-   1. WHAT_USER_ID should be set to the id of your user on What.
-   1. WHAT_USERNAME should be your username on What.
-   1. WHAT_PASSWORD should be your password on What.
-   1. TRANSMISSION_PASSWORD should be the password that you want your Transmission instances to have. Pick anything you want. The configuration files for Transmission will be generated with that and you will use that if you want to manage your instances with a remote control app.
-   1. TRANSMISSION_FILES_ROOT is the directory where Transmission's data files will go (settings, resume files, DHT cache, etc). Set this to something sensible.
+   1. `WHAT_USER_ID` should be set to the id of your user on What.
+   1. `WHAT_USERNAME` should be your username on What.
+   1. `WHAT_PASSWORD` should be your password on What.
+   1. `TRANSMISSION_PASSWORD` should be the password that you want your Transmission instances to have. Pick anything you want. The configuration files for Transmission will be generated with that and you will use that if you want to manage your instances with a remote control app.
+   1. `TRANSMISSION_FILES_ROOT` is the directory where Transmission's data files will go (settings, resume files, DHT cache, etc). Set this to something sensible.
    1. In the DB configuration, which is where it says `DATABASES = {` enter the name of the database (`what_manager2` by default), the user and the password for MySQL.
-   1. TIME_ZONE is your local time zone. Look at Django docs if you don't know how to spell yours.
+   1. `TIME_ZONE` is your local time zone. Look at Django docs if you don't know how to spell yours.
+   1. Change `SECRET_KEY` to a random string.
 1. Create the required tables and initialize the admin user account by running `./manage.py syncdb`. Respond yes and then enter your desired credentials.
 1. You have to setup Apache to serve traffic from WhatManager2. You can either set it up at the root of your domain, in a subdomain or in a subfolder of an existing domain. If you host it at the root of a (sub)domain, then configuring Apache will be sufficient. If you want to host it in the subfolder, take a look here [[Hosting WM in a subfolder]]. By default the configuration file on Ubuntu is `/etc/apache2/sites-available/000-default.conf`. A sample configuration for it at the root is (put this inside your VirtualHost directive, right above </VirtualHost> at the end of the file):
    
