@@ -46,4 +46,5 @@ WSGIPassAuthorization On
 MAILTO=""
 */2 * * * * root curl --user <<your admin user username>>:<<password>> --connect-timeout 60 --max-tim 120 http://localhost/json/sync
    ```
+   The username and password here should be whatever you use to login to WM and admin (the user created by ./manage.py syncdb). This basically imitates a browser opening a special WM page, which does the syncing. After you add this, if you go to WM and click Log then turn on "Info", you should see the sync running every 2 minutes.
 1. Enjoy your WM :+1: 
