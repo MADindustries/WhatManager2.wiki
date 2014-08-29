@@ -5,3 +5,4 @@ I run WhatManager2 on Ubuntu. It should run on other Linux distributions, but I 
 * A MySQL or a compatible database installed. A simple `sudo apt-get install mysql-server` should be OK.
 * Python 2.7+. Python 3 is not supported, but may be in the future. The OS probably already came with Python 2.7.x installed.
 * You'll need git if you want to clone the repo directly (recommended).
+* It is recommended to use the latest version of Transmission compiled from source and there is a script for that in the repository. That is described in the next step. However, if you want to install it with apt-get, feel free. You MUST make sure you don't mix the instances you're using outside of WM with the ones you'll be using inside.
