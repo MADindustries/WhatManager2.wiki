@@ -16,4 +16,20 @@ The required steps are:
    a. WHAT_USER_ID should be set to the id of your user on What.
    b. WHAT_USERNAME should be your username on What.
    c. WHAT_PASSWORD should be your password on What.
-1. You have to setup Apache to serve traffic from WhatManager2. You can either set it up at the root of your domain, in a subdomain or in a subfolder of an existing domain. If you host it at the root of a (sub)domain, then configuring Apache will be sufficient. If you host it in a subfolder, follow the step after this one to configure settings.py for that. A sample configuration for it at the root is:
+   d. In the DB configuration, which is where it says `DATABASES = {` enter the name of the database (`what_manager2` by default), the user and the password for MySQL.
+1. You have to setup Apache to serve traffic from WhatManager2. You can either set it up at the root of your domain, in a subdomain or in a subfolder of an existing domain. If you host it at the root of a (sub)domain, then configuring Apache will be sufficient. If you want to host it in the subfolder, take a look here [[Hosting WM in a subfolder]]. A sample configuration for it at the root is (put this in your virtualhost directive):
+```
+Alias /static/admin /usr/local/lib/python2.7/dist-packages/django/contrib/admin/static/admin
+<Directory /usr/local/lib/python2.7/dist-packages/django/contrib/admin/static/admin>
+    Require all granted
+</Directory>
+Alias /static /mnt/tank/lamp/django/WhatManager2/static
+WSGIDaemonProcess whatmanager2 python-path=/mnt/tank/lamp/django/WhatManager2 processes=2 threads=4
+WSGIProcessGroup whatmanager2
+WSGIScriptAlias / /mnt/tank/lamp/django/WhatManager2/WhatManager2/wsgi.py
+WSGIPassAuthorization On
+<Directory /mnt/tank/lamp/django/WhatManager2>
+    Require all granted
+</Directory>
+```
+1. 
