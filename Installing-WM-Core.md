@@ -4,6 +4,7 @@ This page will help you get started with WM core. What it will do after you comp
 * Add torrents to best torrent client instance from the homepage. You can paste What permalinks and click `Add`.
 * Monitor your user profile on What and display graphs based on that.
 * Keep a log of the events that happen on the torrents.
+* Play and download files straight from the WM interface.
 
 The required steps are:
 
