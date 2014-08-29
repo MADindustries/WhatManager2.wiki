@@ -7,6 +7,7 @@ Make sure you have at least minimal shell-fu and linux-fu. You'll need to know h
 * [[Initial System Setup]]
 * [[Installing WM Core]]
   * Optional: [[Configuring Transmission autostart]]
+  * Optional: [[Hosting WM in a subfolder]]
 * [[Users and Permissions]]
 * [[Userscripts: Configuring What.CD integration]]
 * [[Importing existing torrents in WM]]
