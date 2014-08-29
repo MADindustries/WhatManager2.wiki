@@ -21,7 +21,7 @@ The required steps are:
    1. In the DB configuration, which is where it says `DATABASES = {` enter the name of the database (`what_manager2` by default), the user and the password for MySQL.
    1. TIME_ZONE is your local time zone. Look at Django docs if you don't know how to spell yours.
 1. Create the required tables and initialize the admin user account by running `./manage.py syncdb`. Respond yes and then enter your desired credentials.
-1. You have to setup Apache to serve traffic from WhatManager2. You can either set it up at the root of your domain, in a subdomain or in a subfolder of an existing domain. If you host it at the root of a (sub)domain, then configuring Apache will be sufficient. If you want to host it in the subfolder, take a look here [[Hosting WM in a subfolder]]. A sample configuration for it at the root is (put this in your virtualhost directive):
+1. You have to setup Apache to serve traffic from WhatManager2. You can either set it up at the root of your domain, in a subdomain or in a subfolder of an existing domain. If you host it at the root of a (sub)domain, then configuring Apache will be sufficient. If you want to host it in the subfolder, take a look here [[Hosting WM in a subfolder]]. By default the configuration file on Ubuntu is `/etc/apache2/sites-available/000-default.conf`. A sample configuration for it at the root is (put this inside your VirtualHost directive, right above </VirtualHost> at the end of the file):
    
     ```
 Alias /static/admin /usr/local/lib/python2.7/dist-packages/django/contrib/admin/static/admin
