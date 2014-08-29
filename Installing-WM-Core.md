@@ -14,9 +14,10 @@ The required steps are:
 1. Create the required tables and initialize the admin user account by running `./manage.py syncdb`. Respond yes and then enter your desired credentials.
 1. Open `./WhatManager2/settings.py`. You'll have to set up some main variables:
    a. WHAT_USER_ID should be set to the id of your user on What.
-   b. WHAT_USERNAME should be your username on What.
-   c. WHAT_PASSWORD should be your password on What.
-   d. In the DB configuration, which is where it says `DATABASES = {` enter the name of the database (`what_manager2` by default), the user and the password for MySQL.
+   a. WHAT_USERNAME should be your username on What.
+   a. WHAT_PASSWORD should be your password on What.
+   a. TRANSMISSION_PASSWORD should be the password that you want your Transmission instances to have. Pick anything you want. The configuration files for Transmission will be generated with that and you will use that if you want to manage your instances with a remote control app.
+   a. In the DB configuration, which is where it says `DATABASES = {` enter the name of the database (`what_manager2` by default), the user and the password for MySQL.
 1. You have to setup Apache to serve traffic from WhatManager2. You can either set it up at the root of your domain, in a subdomain or in a subfolder of an existing domain. If you host it at the root of a (sub)domain, then configuring Apache will be sufficient. If you want to host it in the subfolder, take a look here [[Hosting WM in a subfolder]]. A sample configuration for it at the root is (put this in your virtualhost directive):
    
     ```
