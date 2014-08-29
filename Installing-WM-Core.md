@@ -46,3 +46,4 @@ WSGIPassAuthorization On
 MAILTO=""
 */2 * * * * root curl --user <<your admin user username>>:<<password>> --connect-timeout 60 --max-tim 120 http://localhost/json/sync
    ```
+1. Enjoy your WM :+1: 
