@@ -5,3 +5,4 @@ Hosting WM in a subfolder isn't very hard. There are a few configuration options
    1. If using userscripts, fix your USERSCRIPT_WM_ROOT to be like `http://domain.com/wm`. Reinstall the userscripts.
    1. Fix your `STATIC_URL` to include your subfolder.
    1. Fix your `LOGIN_URL` to include your subfolder.
+1. Fix your cronjobs to include the subfolder in the curl URL.
