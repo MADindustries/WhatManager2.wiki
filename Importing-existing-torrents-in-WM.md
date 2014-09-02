@@ -1,9 +1,10 @@
-You don't have to start anew when using WM. You can import your existing torrents in WM without a hassle. You you want to add a torrent, you can do it in two steps:
+You don't have to start anew when using WM. You can import your existing torrents in WM without a hassle. There is a script that does that. You can use it like that:
+```
+./manage.py import import_external_what_torrent "<<torrent data directory>>" "<<.torrent file path>>"
+```
+WARNING: This will move your data from the old place to the new place. It runs sanity checks before actually moving data to WM's directory, so if you mess up the parameters, it will tell you and not explode the universe.
 
-1. Copy the torrents files in the appropriate directory. You **have** to follow WM naming standards - `<torrent id>/<default torrent name>/files`. If that's unclear, see how WM organizes files currently. Do it in the same way. You don't need to put the .torrent or ReleaseInfo2.txt files yourself. That's automagic. Just the torrent data.
-1. Add the torrent to your Transmission using any regular remote control UI. I use _Transmission Remote GUI_. Make sure you point it to the right parent directory. That should be `<download location>/<torrent id>`. Transmission will append the default torrent name automatically.
+What it does is:
 
-   Instead of manually adding the torrent, you can also try adding the torrent to WM by pasting the permalink in the dashboard or using the userscript integration and clicking [DL]. **If you have multiple download locations**, make sure you have added the files to the preferred one. Otherwise WM will not see the files and download them to the preferred location. You don't want that.
-1. Wait for the next sync period (by default 2 minutes) and you should see the torrent appear and that event reflected in the log.
-
-Note: if you automate this to import all of your existing torrents, make sure you don't dump too many torrents at once. WM needs to get data from What's API for each torrent, so after every say 100 torrents, make sure you run /json/sync or wait for your sync cron job to run. Otherwise things might timeout and not work.
+1. Copy the torrent's data files in the appropriate directory. Like `<download dir>/<torrent id>/<default torrent name>/...`.
+1. Add the torrents to WM. This will also write out the ReleaseInfo2.txt and .torrent file in the directory, for your reference (as with all other torrents).
