@@ -1,0 +1,18 @@
+# Transcodes
+The transcoded are uploaded automatically to what.cd so please check them out to see if they are correct. 
+
+## Celery
+Celery broker is needed for the transcodes. You can either install it from apt with `sudo apt-get install python celery` or via pip with `pip install Celery`. 
+You need a broker and the default settings.py uses aqmp which is used by Rabbit MQ so Rabbit MQ is recommended. 
+Make sure the transcoding settings in settings.py are correct. The transcode username and password is for a user that exists within WM. 
+
+Install screen and then run celery either with celery.sh or with `python manage.py celery worker --loglevel=info --concurrency=1`
+
+### Problems
+I had Segmentation fault when running. This was fixed with `sudo pip install -U librabbitmq`
+
+## Crontab
+If celery.sh runs next step is to add a crontab. With `crontab -e` this would be
+`* * * * * user curl http://host.com/transcode/update`
+
+See if it's working to go to http://host.com/transcode and add a transcode job either there or with userscripts. 
