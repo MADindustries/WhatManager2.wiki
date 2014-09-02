@@ -1,4 +1,3 @@
-# Transcodes
 The transcoded are uploaded automatically to what.cd so please check them out to see if they are correct. 
 
 ## Celery
