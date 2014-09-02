@@ -38,6 +38,6 @@ master = true
     }
     ```
 1. Reload the Nginx config using `sudo /etc/init.d/nginx reload`.
-1. Start a tmux or screen session and start WM using `uwsgi --master <inifile>.ini`. Optionally, add a `&` at the end of the command to run it in the background while still outputting to stdout and stderr.
+1. Start a tmux or screen session and start WM using `uwsgi <inifile>.ini`. Optionally, add a `&` at the end of the command to run it in the background while still outputting to stdout and stderr.
 
 This will run WM in you domain's root. So far, I could not get it to work in a subfolder using [these instructions](https://github.com/karamanolev/WhatManager2/wiki/Hosting-WM-in-a-subfolder).
