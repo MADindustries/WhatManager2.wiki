@@ -38,6 +38,7 @@ WSGIPassAuthorization On
     Require all granted
 </Directory>
    ```
+   _Note for Apache pre-2.4_: If you have an Apache version below 2.4, replace `Require all granted` with `Allow from all`
 1. Reload the apache config by running `sudo service apache2 restart`.
 1. Fire up your browser and navigate to `/admin` on your Apache server. This is the admin panel. Go to `Home -> Download locations`. Create a download location. That's where your torrents will be downloaded. For zone enter `what.cd`, this is mandatory. For path enter anything you like, just make _sure_ the Apache/WSGI process can write there AND Transmission can write there. You can just chmod it to 777 if you are unsure. Check the "preferred" option. If you have more than one download location, your downloads will go to the preferred one. Now go ahead and mkdir the directory then chmod it properly.
 1. Create your first Transmission instance. Actually, this is very easy. Just go to your git repo and run `sudo ./manage.py transmission_new what.cd`. You can accept all the defaults, they are standard for Transmission. The RPC port will be 9091 and the incoming peer port will be 51413. Any further instances will just increment these numbers. After you run this, you should have a running instance. You can connect to it with the above settings and any Transmission remote. Make sure to authenticate with username transmission and whatever password you entered in settings.py. By default Transmission won't auto start with the system. [[Configuring Transmission autostart]]
