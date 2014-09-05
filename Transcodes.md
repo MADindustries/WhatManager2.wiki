@@ -12,6 +12,6 @@ I had Segmentation fault when running. This was fixed with `sudo pip install -U 
 
 ## Crontab
 If celery.sh runs next step is to add a crontab. With `crontab -e` this would be
-`* * * * * user curl http://host.com/transcode/update`
+`* * * * * curl http://host.com/transcode/update`
 
 See if it's working to go to http://host.com/transcode and add a transcode job either there or with userscripts. 
