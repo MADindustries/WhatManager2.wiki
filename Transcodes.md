@@ -13,8 +13,13 @@ Install screen and then run celery either with `celery.sh` or with `python manag
 ### Problems
 I had Segmentation fault when running. This was fixed with `sudo pip install -U librabbitmq`
 
-## Crontab
-If celery.sh runs next step is to add a crontab. With `crontab -e` this would be
-`* * * * * curl http://host.com/transcode/update`
+### Crontab
+If celery.sh runs next step is to add a crontab. 
+Making a standard cronfile as earlier it would look like this. The basic transcode sync is as follows (modify the URL if you installed WM in a subfolder):
+
+```* * * * * curl http://host.com/transcode/update```
+
+With `crontab -e` this would be
+```* * * * * curl http://host.com/transcode/update```
 
 See if it's working to go to http://host.com/transcode and add a transcode job either there or with userscripts. 
