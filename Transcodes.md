@@ -17,7 +17,7 @@ I had Segmentation fault when running. This was fixed with `sudo pip install -U 
 If celery.sh runs next step is to add a crontab. 
 Making a standard cronfile as earlier it would look like this. The basic transcode sync is as follows (modify the URL if you installed WM in a subfolder):
 
-```* * * * * curl http://host.com/transcode/update```
+```* * * * * root curl curl http://host.com/transcode/update```
 
 With `crontab -e` this would be
 
