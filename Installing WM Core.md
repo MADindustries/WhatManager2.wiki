@@ -21,7 +21,7 @@ The required steps are:
    1. In the DB configuration, which is where it says `DATABASES = {` enter the name of the database (`what_manager2` by default), the user and the password for MySQL.
    1. `TIME_ZONE` is your local time zone. Look at Django docs if you don't know how to spell yours. A list of common timezones and their names can be obtained by running `python -c "from pytz import common_timezones; print common_timezones;"`
    1. Change `SECRET_KEY` to a random string.
-1. Create the required tables and initialize the admin user account by running `./manage.py syncdb`. Respond yes and then enter your desired credentials.
+1. Create the required tables and initialize the admin user account by running `./manage.py migrate`. Respond yes and then enter your desired credentials.
 1. You have to setup Apache (or Nginx following these tentative instructions: [[Hosting WM using Nginx]]) to serve traffic from WhatManager2. You can either set it up at the root of your domain, in a subdomain or in a subfolder of an existing domain. If you host it at the root of a (sub)domain, then configuring Apache will be sufficient. If you want to host it in the subfolder, take a look here [[Hosting WM in a subfolder]]. By default the configuration file on Ubuntu is `/etc/apache2/sites-available/000-default.conf`. A sample configuration for it at the root is (put this inside your VirtualHost directive, right above </VirtualHost> at the end of the file):
    
     ```
@@ -48,7 +48,7 @@ WSGIPassAuthorization On
 MAILTO=""
 */2 * * * * root curl --user <<your admin user username>>:<<password>> --connect-timeout 60 --max-time 120 http://localhost/json/sync
    ```
-   The username and password here should be whatever you use to login to WM and admin (the user created by ./manage.py syncdb). This basically imitates a browser opening a special WM page, which does the syncing. After you add this, if you go to WM and click Log then turn on "Info", you should see the sync running every 2 minutes. If you want, you can use edit your user's crontab with `crontab -e`, in which case the syntax is slightly different, like this:
+   The username and password here should be whatever you use to login to WM and admin (the user created by ./manage.py migrate). This basically imitates a browser opening a special WM page, which does the syncing. After you add this, if you go to WM and click Log then turn on "Info", you should see the sync running every 2 minutes. If you want, you can use edit your user's crontab with `crontab -e`, in which case the syntax is slightly different, like this:
    ```
 */2 * * * * curl --user <<your admin user username>>:<<password>> --connect-timeout 60 --max-time 120 http://localhost/json/sync
    ```
