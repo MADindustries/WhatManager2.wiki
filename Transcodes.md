@@ -20,6 +20,7 @@ Making a standard cronfile as earlier it would look like this. The basic transco
 ```* * * * * curl http://host.com/transcode/update```
 
 With `crontab -e` this would be
+
 ```* * * * * curl http://host.com/transcode/update```
 
 See if it's working to go to http://host.com/transcode and add a transcode job either there or with userscripts. 
