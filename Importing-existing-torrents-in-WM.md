@@ -1,6 +1,6 @@
 You don't have to start anew when using WM. You can import your existing torrents in WM without a hassle. There is a script that does that. You can use it like that:
 ```
-./manage.py import_external_what_torrent "<<torrent data directory>>" "<<.torrent file path>>"
+./manage.py import_external_what_torrent --base-dir "<<torrent data directory>>" "<<.torrent file>>"
 ```
 WARNING: This will move your data from the old place to the new place. It runs sanity checks before actually moving data to WM's directory, so if you mess up the parameters, it will tell you and not explode the universe.
 
