@@ -1,5 +1,3 @@
-**Only one thing doesn't work properly with Nginx right now: creating and loading the userscripts.**
-
 Hosting WM using Nginx is a bit more convoluted than using Apache. The required steps are:
 
 1. Download uwsgi using `pip install uwsgi`.
