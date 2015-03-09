@@ -13,6 +13,8 @@ Install screen and then run celery either with `celery.sh` or with `python manag
 ### Problems
 I had Segmentation fault when running. This was fixed with `sudo pip install -U librabbitmq`
 
+If you have a what.cd upload error, it's probably due to stale login data. Please delete all rows from the database table `home_whatlogincache` and it will work.
+
 ### Crontab
 If celery.sh runs next step is to add a crontab. 
 Making a standard cronfile as earlier it would look like this. The basic transcode sync is as follows (modify the URL if you installed WM in a subfolder):
