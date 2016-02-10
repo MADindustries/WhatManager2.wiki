@@ -35,6 +35,7 @@ If transcoding is not working (e.g. manual invokation doesn't work either at htt
    `select * from what_transcode_transcoderequest WHERE what_torrent_id = NUMBERHERE;`
 
 3. If found, delete that job from mysql:
-   `delete from what_transcode_transcoderequest where what_torrent_id = NUMBERHERE;`
+  
+  `delete from what_transcode_transcoderequest where what_torrent_id = NUMBERHERE;`
 
 
