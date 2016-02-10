@@ -31,7 +31,8 @@ If transcoding is not working (e.g. manual invokation doesn't work either at htt
   `select * from what_transcode_transcoderequest;` 
 
    If you know your torrent ID from the debug webpage at http://SERVERNAME/transcode/update:
-  `select * from what_transcode_transcoderequest WHERE what_torrent_id = NUMBERHERE;`
+  
+   `select * from what_transcode_transcoderequest WHERE what_torrent_id = NUMBERHERE;`
 
 3. If found, delete that job from mysql:
    `delete from what_transcode_transcoderequest where what_torrent_id = NUMBERHERE;`
