@@ -18,3 +18,22 @@ This may be solved by clearing the table `home_whatlogincache` in the database.
 
 #### `failed - AssertionError()`
 Check the output from celery on the command line. You may see `assert source_samplerate >= 88200` - the source is marked as SACD on What but the sample rate is less than 88.2 kHz.
+
+#### `DoesNotExist at /transcode/update" with the Exception Value "TransTorrent matching query does not exist"`
+If transcoding is not working (e.g. manual invokation doesn't work either at http://SERVERNAME/transcode/update), you may have a stuck transcode job in mysql because the torrent/data got manually removed from your storage or Transmission.
+
+1. Login to mysql:
+
+  `mysql -u root -p what_manager2`
+
+2. View transcode jobs by selecting entries from the transcode_transcoderequest:
+
+  `select * from what_transcode_transcoderequest;` 
+
+   If you know your torrent ID from the debug webpage at http://SERVERNAME/transcode/update:
+  `select * from what_transcode_transcoderequest WHERE what_torrent_id = NUMBERHERE;`
+
+3. If found, delete that job from mysql:
+   `delete from what_transcode_transcoderequest where what_torrent_id = NUMBERHERE;`
+
+
