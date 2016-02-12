@@ -1,5 +1,34 @@
 This page will cover commonly-encountered issues and potential fixes for them.
 
+### Errors during installation
+
+#### `ImportError: cannot import name parse_datetime_with_timezone_support` 
+when running `./manage.py migrate` or `./manage.py createsuperuser`
+
+This should be solved by downgrading django to 1.8.7
+   
+    `pip uninstall django`
+    `pip install django==1.8.7`
+
+#### `Unit transmission-daemon-what01.service failed to load: No such file or directory.` 
+when creating the first transmission instance.
+
+transmission-daemon-what01 will be created and running, but you will be unable to stop, start or restart it using the service command. To resolve this, run
+
+    `sudo update-rc.d transmission-daemon-what01 defaults`
+
+(note that transmission-daemon-what01 will now auto start with the system)
+
+#### 401 error when connecting to transmission-daemon
+
+
+If you get 401 errors when connecting to a transmission-daemon, try to authenticate with "transmission" as username and password (use transmission-remote or the web interface). If it works, that means transmission-daemon is not using the config file. Check the permission of the TRANSMISSION_FILES_ROOT directory set in settings.py : running `sudo ./manage.py transmission_new what.cd` seems to create this directory as root. Run
+
+    `sudo chown -R user:user /your/transmission/files/directory`
+    `sudo service transmission-daemon-what01 restart`
+
+(if the last command doesn't work, see above)
+
 ### Errors when transcoding
 #### `failed - Exception: Error uploading data to what.cd. Errors:` {no further info}
 This may be solved by clearing the table `home_whatlogincache` in the database.
