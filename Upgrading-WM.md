@@ -6,4 +6,4 @@ Upgrading WM should be a simple procedure:
 
 If you have issues, try `sudo service apache2 restart`. If that doesn't work, PM `karamanolev` on What.
 
-**_BE WARNED_**: If there are migrations to be run and you have a lot of data in WM, this can take from minutes to hours. During the migrations, your WM instance will most like be unavailable.
+**_BE WARNED_**: If there are migrations to be run and you have a lot of data in WM, this can take from minutes to hours. During the migrations, your WM instance will most likely be unavailable.
