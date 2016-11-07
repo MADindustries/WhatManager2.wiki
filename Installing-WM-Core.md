@@ -21,7 +21,7 @@ The required steps are:
    1. In the DB configuration, which is where it says `DATABASES = {` enter the name of the database (`what_manager2` by default), the user and the password for MySQL.
    1. `TIME_ZONE` is your local time zone. Look at Django docs if you don't know how to spell yours. A list of common timezones and their names can be obtained by running `python -c "from pytz import common_timezones; print common_timezones;"`
    1. Change `SECRET_KEY` to a random string.
-   1. Add any IPs or domains that you may use to access WhatManager to `ALLOWED_HOSTS`. Later versions of Django verify this even with `Debug=True` set.
+   1. `ALLOWED_HOSTS` must be populated with any IPs or domains that you'll be hosting WhatManager under. For instance, if you're hosting it on a server with the IP address 1.2.3.4 and the domain whatmanager.com enter: `['whatmanager.com', '1.2.3.4']`. Later versions of Django verify this even when `Debug=True` is set.
 1. Copy `./bibliotik/settings.example.py` to `./bibliotik/settings.py`. If you will be using Bibliotik, open the new file and fill it. If not, you can leave it as it is.
 1. Copy `./myanonamouse/settings.example.py` to `./myanonamouse/settings.py`. If you will be using MyAnonaMouse, open the new file and fill it. If not, you can leave it as it is.
 1. Create the required tables and initialize the admin user account by running `./manage.py migrate`. If you are asked to create a superuser, enter your desired credentials. If not, run `./manage.py createsuperuser` and then enter your credentials.
