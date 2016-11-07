@@ -5,10 +5,12 @@ This page will cover commonly-encountered issues and potential fixes for them.
 #### `ImportError: cannot import name parse_datetime_with_timezone_support` 
 when running `./manage.py migrate` or `./manage.py createsuperuser`
 
-This should be solved by downgrading django to 1.8.7
+This should be solved by downgrading django to 1.8.9
    
     `pip uninstall django`
-    `pip install django==1.8.7`
+    `pip install django==1.8.9`
+
+nb. this is caused by the removal of the parse_datetime_with_timezone_support method in Django 1.9.
 
 #### `Unit transmission-daemon-what01.service failed to load: No such file or directory.` 
 when creating the first transmission instance.
