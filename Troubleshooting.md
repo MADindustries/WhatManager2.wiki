@@ -24,7 +24,7 @@ transmission-daemon-what01 will be created and running, but you will be unable t
 #### 401 error when connecting to transmission-daemon
 
 
-If you get 401 errors when connecting to a transmission-daemon, try to authenticate with "transmission" as username and password (use transmission-remote or the web interface). If it works, that means transmission-daemon is not using the config file. Check the permission of the TRANSMISSION_FILES_ROOT directory set in settings.py : running `sudo ./manage.py transmission_new what.cd` seems to create this directory as root. Run
+If you get 401 errors when connecting to a transmission-daemon, try to authenticate with "transmission" as username and password (use transmission-remote or the web interface). If it works, that means transmission-daemon is not using the config file. Check the permission of the TRANSMISSION_FILES_ROOT directory set in settings.py : running `sudo ./manage.py transmission_new passtheheadphones.me` seems to create this directory as root. Run
 
     `sudo chmod -R 777 /your/transmission/files/directory`
     `sudo service transmission-daemon-what01 restart`
