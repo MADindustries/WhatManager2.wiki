@@ -1,4 +1,4 @@
-The transcoded are uploaded automatically to what.cd so please check them out to see if they are correct. 
+The transcoded are uploaded automatically to passtheheadphones.me so please check them out to see if they are correct. 
 
 ### Settings
 There are several settings that needs to be changed. Make sure the transcoding settings in `settings.py` are correct. The transcode username and password is for a user that exists within WM. 
