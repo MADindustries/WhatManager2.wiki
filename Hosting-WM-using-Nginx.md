@@ -118,7 +118,7 @@ WantedBy=sockets.target
     ```
 4. Create e.g. /usr/lib/tmpfiles.d/gunicorn.conf with the following contents:
     ```
-d /run/gunicorn 0755 someuser someuser -
+d /run/gunicorn 0755 someuser somegroup -
     ```
 5. Enable the gunicorn socket so it starts at boot:
     ```
