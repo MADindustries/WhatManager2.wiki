@@ -116,7 +116,7 @@ ListenStream=/run/gunicorn/socket
 [Install]
 WantedBy=sockets.target
     ```
-4. Create e.g. /usr/lib/tmpfiles.d/gunicorn.conf:
+4. Create e.g. /usr/lib/tmpfiles.d/gunicorn.conf with the following contents:
     ```
 d /run/gunicorn 0755 someuser someuser -
     ```
