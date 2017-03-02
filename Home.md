@@ -11,7 +11,7 @@ Make sure you have at least minimal shell-fu and linux-fu. You'll need to know h
   * Optional: [[Hosting WM in a subfolder]]
   * Optional: [[Connecting WM to MariaDB]]
 * [[Users and Permissions]]
-* [[Userscripts: Configuring PassTheHeadphones.me integration]] _you should totally use this_
+* [[Userscripts: Configuring redacted.ch integration]] _you should totally use this_
 * [[Importing existing torrents in WM]]
 * [[Upgrading WM]]
 
