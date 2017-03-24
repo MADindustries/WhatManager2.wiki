@@ -4,13 +4,13 @@ Hosting WM using Nginx is a bit more convoluted than using Apache. The required 
 1. Create an .ini file and fill it with something like the following or read this [external guide](http://uwsgi-docs.readthedocs.org/en/latest/tutorials/Django_and_nginx.html):
 
     ```
-[uwsgi]
-socket = 127.0.0.1:3031
-chdir = /home/<PATH>/WhatManager2/
-wsgi-file = WhatManager2/wsgi.py
-processes = 4
-threads = 2
-master = true
+    [uwsgi]
+    socket = 127.0.0.1:3031
+    chdir = /home/<PATH>/WhatManager2/
+    wsgi-file = WhatManager2/wsgi.py
+    processes = 4
+    threads = 2
+    master = true
     ```
 1. Edit your domain's configuration file, for example `/etc/nginx/sites-enabled/default.conf`, and add these rules:
 
