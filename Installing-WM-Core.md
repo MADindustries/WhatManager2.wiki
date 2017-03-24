@@ -28,18 +28,18 @@ The required steps are:
 1. You have to setup Apache (or Nginx following these tentative instructions: [[Hosting WM using Nginx]]) to serve traffic from WhatManager2. You can either set it up at the root of your domain, in a subdomain or in a subfolder of an existing domain. If you host it at the root of a (sub)domain, then configuring Apache will be sufficient. If you want to host it in the subfolder, take a look here [[Hosting WM in a subfolder]]. By default the configuration file on Ubuntu is `/etc/apache2/sites-available/000-default.conf`. A sample configuration for it at the root is (put this inside your VirtualHost directive, right above </VirtualHost> at the end of the file):
    
     ```
-Alias /static/admin /usr/local/lib/python2.7/dist-packages/django/contrib/admin/static/admin
-<Directory /usr/local/lib/python2.7/dist-packages/django/contrib/admin/static/admin>
-    Require all granted
-</Directory>
-Alias /static /mnt/tank/lamp/django/WhatManager2/static
-WSGIDaemonProcess whatmanager2 python-path=/mnt/tank/lamp/django/WhatManager2 processes=2 threads=4
-WSGIProcessGroup whatmanager2
-WSGIScriptAlias / /mnt/tank/lamp/django/WhatManager2/WhatManager2/wsgi.py
-WSGIPassAuthorization On
-<Directory /mnt/tank/lamp/django/WhatManager2>
-    Require all granted
-</Directory>
+    Alias /static/admin /usr/local/lib/python2.7/dist-packages/django/contrib/admin/static/admin
+    <Directory /usr/local/lib/python2.7/dist-packages/django/contrib/admin/static/admin>
+        Require all granted
+    </Directory>
+    Alias /static /mnt/tank/lamp/django/WhatManager2/static
+    WSGIDaemonProcess whatmanager2 python-path=/mnt/tank/lamp/django/WhatManager2 processes=2 threads=4
+    WSGIProcessGroup whatmanager2
+    WSGIScriptAlias / /mnt/tank/lamp/django/WhatManager2/WhatManager2/wsgi.py
+    WSGIPassAuthorization On
+    <Directory /mnt/tank/lamp/django/WhatManager2>
+        Require all granted
+    </Directory>
    ```
    _Note for Apache pre-2.4_: If you have an Apache version below 2.4, replace `Require all granted` with `Allow from all`
 1. Reload the apache config by running `sudo service apache2 restart`.
