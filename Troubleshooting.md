@@ -81,4 +81,4 @@ If transcoding is not working (e.g. manual invokation doesn't work either at htt
 
 #### `Cannot connect to amqp://guest:**@localhost:5672//: Error opening socket: a socket error occurred.` ####
 
-placeholder
+This generally occurs because amqp is not actually running. I resolved this by installing rabbitmq-server. There is probably a better workaround for this. `sudo apt-get install rabbitmq-server`
