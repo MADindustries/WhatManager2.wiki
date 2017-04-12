@@ -16,7 +16,9 @@ nb. this is caused by the removal of the parse_datetime_with_timezone_support me
 
 This occurs when creating your first transmission instance. This is typically caused by trying to use upstart scripts on a system that uses systemd. 
 
-This can be fixed by removing the instance that was created and setting the `TRANSMISSION_USE_SYSTEMD` flag to `True` in the settings.py file. To remove the existing instance(s), run `mysql -u root -p -e 'DELETE FROM `what_manager2`.`home_transinstance` WHERE `id`='1';'` for each instance that was created with the incorrect service management file.
+This can be fixed by removing the instance that was created and setting the `TRANSMISSION_USE_SYSTEMD` flag to `True` in the settings.py file. To remove the existing instance(s), run this command for each instance that was created with the incorrect service management file:
+
+**mysql -u root -p -e 'DELETE FROM `what_manager2`.`home_transinstance` WHERE `id`='1';'**
 
 #### `Unit transmission-daemon-what01.service failed to load: No such file or directory.` 
 when creating the first transmission instance.
