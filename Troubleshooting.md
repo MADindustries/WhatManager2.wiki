@@ -79,6 +79,6 @@ If transcoding is not working (e.g. manual invokation doesn't work either at htt
   `delete from what_transcode_transcoderequest where what_torrent_id = NUMBERHERE;`
 
 
-#### Cannot connect to amqp://guest:**@localhost:5672//: Error opening socket: a socket error occurred. ####
+#### `Cannot connect to amqp://guest:**@localhost:5672//: Error opening socket: a socket error occurred.` ####
 
 placeholder
