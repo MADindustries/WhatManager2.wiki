@@ -12,6 +12,12 @@ This should be solved by downgrading django to 1.8.9
 
 nb. this is caused by the removal of the parse_datetime_with_timezone_support method in Django 1.9.
 
+#### `Failed to start transmission-daemon-redacted01.service: Unit transmission-daemon-redacted01.service not found`
+
+This occurs when creating your first transmission instance. This is typically caused by trying to use upstart scripts on a system that uses systemd. 
+
+This can be fixed by removing the instance that was created and setting the `TRANSMISSION_USE_SYSTEMD` flag to `True` in the settings.py file. To remove the existing instance(s), run `mysql -u root -p -e 'DELETE FROM `what_manager2`.`home_transinstance` WHERE `id`='1';'` for each instance that was created with the incorrect service management file.
+
 #### `Unit transmission-daemon-what01.service failed to load: No such file or directory.` 
 when creating the first transmission instance.
 
