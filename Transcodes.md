@@ -4,7 +4,7 @@ The transcoded are uploaded automatically to passtheheadphones.me so please chec
 There are several settings that needs to be changed. Make sure the transcoding settings in `settings.py` are correct. The transcode username and password is for a user that exists within WM. 
 
 ## Celery
-Celery broker is needed for the transcodes. You can either install it from apt with `sudo apt-get install python-celery` or via pip with `pip install Celery`. 
+Celery broker is needed for the transcodes. You can either install it from apt with `sudo apt-get install python-celery` or via pip with `pip install Celery==3.1.17`. 
 You need a broker and the default `settings.py` uses `amqp` which is used by Rabbit MQ so Rabbit MQ is recommended. 
 
 
