@@ -30,7 +30,7 @@ transmission-daemon-what01 will be created and running, but you will be unable t
 
 (note that transmission-daemon-what01 will now auto start with the system)
 
-#### 401 error when connecting to transmission-daemon
+#### `401 error when connecting to transmission-daemon`
 
 
 If you get 401 errors when connecting to a transmission-daemon, try to authenticate with "transmission" as username and password (use transmission-remote or the web interface). If it works, that means transmission-daemon is not using the config file. Check the permission of the TRANSMISSION_FILES_ROOT directory set in settings.py : running `sudo ./manage.py transmission_new passtheheadphones.me` seems to create this directory as root. Run
@@ -82,3 +82,7 @@ If transcoding is not working (e.g. manual invokation doesn't work either at htt
 #### `Cannot connect to amqp://guest:**@localhost:5672//: Error opening socket: a socket error occurred.` ####
 
 This generally occurs because amqp is not actually running. I resolved this by installing rabbitmq-server. There is probably a better workaround for this. `sudo apt-get install rabbitmq-server`
+
+
+#### `Internal Server Error 500`
+If this occurs after completing steps 11 & 12 of 'Installing WM Core', you may have an incorrect version of Django. I used Django 1.8.9 for my install and it seem to be working well. You can do `sudo pip uninstall Django` to remove the existing Django and then `sudo pip install Django==1.8.9` to use the older version.
