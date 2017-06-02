@@ -50,11 +50,14 @@ The required steps are:
 1. Create a cron jobs to enable WM to sync with the Transmission instances periodically and update your user profile data from What. Make a standard cron file, I name mine `/etc/cron.d/what_manager2`. The basic sync is as follows (modify the URL if you installed WM in a subfolder):
 
    ```
-MAILTO=""
-*/2 * * * * root curl --user <<your admin user username>>:<<password>> --connect-timeout 60 --max-time 120 http://localhost/json/sync
+   MAILTO=""
+   */2 * * * * root curl --user <<your admin user username>>:<<password>> --connect-timeout 60 --max-time 120 
+   http://localhost/json/sync
    ```
+
    The username and password here should be whatever you use to login to WM and admin (the user created by ./manage.py migrate). This basically imitates a browser opening a special WM page, which does the syncing. After you add this, if you go to WM and click Log then turn on "Info", you should see the sync running every 2 minutes. If you want, you can use edit your user's crontab with `crontab -e`, in which case the syntax is slightly different, like this:
    ```
-*/2 * * * * curl --user <<your admin user username>>:<<password>> --connect-timeout 60 --max-time 120 http://localhost/json/sync
+   */2 * * * * curl --user <<your admin user username>>:<<password>> --connect-timeout 60 --max-time 120 
+   http://localhost/json/sync
    ```
 1. Enjoy your WM :+1: 
