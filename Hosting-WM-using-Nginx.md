@@ -51,12 +51,12 @@ Gunicorn is an alternative to uwsgi. There's nothing wrong with uwsgi but I was 
 2. Disable the default site: `sudo rm /etc/nginx/sites-enabled/default`
 3. Create a new file at e.g. /etc/nginx/sites-available/whatmanager2 with the following contents:
     ```
-upstream app_server {
+    upstream app_server {
         # fail_timeout=0 means we always retry an upstream even if it failed
         # to return a good HTTP response
         server unix:/run/gunicorn/socket fail_timeout=0;
-}
-server {
+    }
+    server {
         listen 80 default_server;
         listen [::]:80 default_server;
         client_max_body_size 4G;
@@ -78,7 +78,7 @@ server {
                 satisfy any;
                 autoindex off;
         }
-}
+    }
     ```
 4. Enable the new site with e.g. `sudo ln -s /etc/nginx/sites-available/whatmanager2 /etc/nginx/sites-enabled/whatmanager2`
 5. Reload the nginx configuration with `sudo systemctl reload nginx`
@@ -87,46 +87,46 @@ server {
 1. Download Gunicorn using (sudo if necessary) `pip install gunicorn`
 2. Create a gunicorn service file, for example /lib/systemd/system/gunicorn.service with the following contents:
     ```
-[Unit]
-Description=gunicorn daemon
-Requires=gunicorn.socket
-After=network.target
+    [Unit]
+    Description=gunicorn daemon
+    Requires=gunicorn.socket
+    After=network.target
 
-[Service]
-PIDFile=/run/gunicorn/pid
-User=<user to run WM as>
-Group=<group to run WM as e.g. www-data>
-WorkingDirectory=/path/to/WhatManager2
-ExecStart=/usr/local/bin/gunicorn --pid /run/gunicorn/pid WhatManager2.wsgi:application
-ExecReload=/bin/kill -s HUP $MAINPID
-ExecStop=/bin/kill -s TERM $MAINPID
-PrivateTmp=true
+    [Service]
+    PIDFile=/run/gunicorn/pid
+    User=<user to run WM as>
+    Group=<group to run WM as e.g. www-data>
+    WorkingDirectory=/path/to/WhatManager2
+    ExecStart=/usr/local/bin/gunicorn --pid /run/gunicorn/pid WhatManager2.wsgi:application
+    ExecReload=/bin/kill -s HUP $MAINPID
+    ExecStop=/bin/kill -s TERM $MAINPID
+    PrivateTmp=true
 
-[Install]
-WantedBy=multi-user.target
+    [Install]
+    WantedBy=multi-user.target
     ```
 3. Create a gunicorn socket file e.g. /lib/systemd/system/gunicorn.socket with the following contents:
     ```
-[Unit]
-Description=gunicorn socket
+    [Unit]
+    Description=gunicorn socket
 
-[Socket]
-ListenStream=/run/gunicorn/socket
+    [Socket]
+    ListenStream=/run/gunicorn/socket
 
-[Install]
-WantedBy=sockets.target
+    [Install]
+    WantedBy=sockets.target
     ```
 4. Create e.g. /usr/lib/tmpfiles.d/gunicorn.conf with the following contents:
     ```
-d /run/gunicorn 0755 someuser somegroup -
+    d /run/gunicorn 0755 someuser somegroup -
     ```
 5. Enable the gunicorn socket so it starts at boot:
     ```
-sudo systemctl enable gunicorn.socket
+    sudo systemctl enable gunicorn.socket
     ```
 6. Start the gunicorn socket:
     ```
-sudo systemctl start gunicorn.socket
+    sudo systemctl start gunicorn.socket
     ```
 
 You should now be able to access the site from your browser; Gunicorn will start automatically.
