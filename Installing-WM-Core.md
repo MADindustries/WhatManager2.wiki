@@ -27,24 +27,8 @@ The required steps are:
 1. If you will be using MyAnonaMouse, open `./myanonamouse/settings.py` and fill it. If not, you can leave it as it is.
 1. If you will be using qobuz2, open `./qobuz2/settings.py` and fill it. If not, you can leave it as it is.
 1. Create the required tables and initialize the admin user account by running `./manage.py migrate`. If you are asked to create a superuser, enter your desired credentials. If not, run `./manage.py createsuperuser` and then enter your credentials.
-1. You have to setup Apache (or Nginx following these tentative instructions: [[Hosting WM using Nginx]]) to serve traffic from WhatManager2. You can either set it up at the root of your domain, in a subdomain or in a subfolder of an existing domain. If you host it at the root of a (sub)domain, then configuring Apache will be sufficient. If you want to host it in the subfolder, take a look here [[Hosting WM in a subfolder]]. By default the configuration file on Ubuntu is `/etc/apache2/sites-available/000-default.conf`. A sample configuration for it at the root is (put this inside your VirtualHost directive, right above </VirtualHost> at the end of the file):
-   
-    ```
-    Alias /static/admin /usr/local/lib/python2.7/dist-packages/django/contrib/admin/static/admin
-    <Directory /usr/local/lib/python2.7/dist-packages/django/contrib/admin/static/admin>
-        Require all granted
-    </Directory>
-    Alias /static /mnt/tank/lamp/django/WhatManager2/static
-    WSGIDaemonProcess whatmanager2 python-path=/mnt/tank/lamp/django/WhatManager2 processes=2 threads=4
-    WSGIProcessGroup whatmanager2
-    WSGIScriptAlias / /mnt/tank/lamp/django/WhatManager2/WhatManager2/wsgi.py
-    WSGIPassAuthorization On
-    <Directory /mnt/tank/lamp/django/WhatManager2>
-        Require all granted
-    </Directory>
-   ```
-   _Note for Apache pre-2.4_: If you have an Apache version below 2.4, replace `Require all granted` with `Allow from all`
-1. Reload the apache config by running `sudo service apache2 restart`.
+1. Start the web server by running `sudo service whatmanager start`
+1. If you want WM to start at boot, run `sudo systemctl enable whatmanager.service`
 1. Fire up your browser and navigate to `/admin` on your Apache server. This is the admin panel. Go to `Home -> Download locations`. Create a download location. That's where your torrents will be downloaded. For zone enter `redacted.ch`, this is mandatory. For path enter anything you like, just make _sure_ the Apache/WSGI process can write there AND Transmission can write there. You can just chmod it to 777 if you are unsure. Check the "preferred" option. If you have more than one download location, your downloads will go to the preferred one. Now go ahead and mkdir the directory then chmod it properly.
 1. Create your first Transmission instance. Actually, this is very easy. Just go to your git repo and run `sudo ./manage.py transmission_provision --new redacted.ch`. You can accept all the defaults, they are standard for Transmission. The RPC port will be 9091 and the incoming peer port will be 51413. Any further instances will just increment these numbers. After you run this, you should have a running instance. You can connect to it with the above settings and any Transmission remote. Make sure to authenticate with username transmission and whatever password you entered in settings.py. By default Transmission won't auto start with the system. [[Configuring Transmission autostart]]
 1. Create a cron jobs to enable WM to sync with the Transmission instances periodically and update your user profile data from What. Make a standard cron file, I name mine `/etc/cron.d/what_manager2`. The basic sync is as follows (modify the URL if you installed WM in a subfolder):
