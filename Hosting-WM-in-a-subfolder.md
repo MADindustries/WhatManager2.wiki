@@ -1,4 +1,4 @@
-### These instructions are out of date and need to updated to support WM python3 / django2
+### These instructions are out of date and need to be updated to support WM python3 / django2
 
 
 Hosting WM in a subfolder isn't very hard. There are a few configuration options you have to get right, everything is the same:
