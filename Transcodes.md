@@ -1,19 +1,16 @@
-The transcoded are uploaded automatically to passtheheadphones.me so please check them out to see if they are correct. 
+The transcodes are uploaded automatically to RED so please check them out to see if they are correct. 
+
+### Prerequisites
+You will need to have rabbitmq installed: `sudo apt install rabbitmq-server`
 
 ### Settings
 There are several settings that needs to be changed. Make sure the transcoding settings in `settings.py` are correct. The transcode username and password is for a user that exists within WM. 
 
 ## Celery
-Celery broker is needed for the transcodes. You can either install it from apt with `sudo apt-get install python-celery` or via pip with `pip install Celery==3.1.17`. 
-You need a broker and the default `settings.py` uses `amqp` which is used by Rabbit MQ so Rabbit MQ is recommended. 
-
-
-Install screen and then run celery either with `celery.sh` or with `python manage.py celery worker --loglevel=info --concurrency=1`
+Install screen and then run celery either with `celery.sh` or with `pipenv run celery -A WhatManager2 worker --loglevel=info --concurrency=1`
 
 ### Problems
-I had Segmentation fault when running. This was fixed with `sudo pip install -U librabbitmq`
-
-If you have a what.cd upload error, it's probably due to stale login data. Please delete all rows from the database table `home_whatlogincache` and it will work.
+If you have a what.cd upload error, it's probably due to stale login data. Reset this using `pipenv run ./manage.py clear_what_login_cache`
 
 ### Crontab
 If celery.sh runs next step is to add a crontab. 
