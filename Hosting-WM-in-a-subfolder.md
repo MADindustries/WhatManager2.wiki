@@ -1,3 +1,6 @@
+### These instructions are out of date and need to updated to support WM python3 / django2
+
+
 Hosting WM in a subfolder isn't very hard. There are a few configuration options you have to get right, everything is the same:
 
 1. In your apache settings, fix the `WSGIScriptAlias` and `Alias`es to start with your desired folder, so `/wm` instead of `/`, the same goes for `/static` and `/static/admin`.
