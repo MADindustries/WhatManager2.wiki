@@ -35,7 +35,7 @@ This is a clean config of WM on an existing Ubuntu 18.04 or 16.04 installation (
       1. Remove or move transmission config and resume files (only you know where these are). Hint: check your settings.py file for the TRANSMISSION_FILES_ROOT variable. Alternatively, if you will be installing WM into a completely new location, you are safe to just leave these files alone. Mostly, we just want to avoid conflicts when we provision new transmission instances
       1. Follow the remaining steps above in _**Clean Installation w/ Torrent Migration**_ skipping step 1 (of course)
 
-## Unclean Installation w/ Database Migration (strongly advised against)
+## Unclean Installation w/ Database Migration (advised against)
 This is a clean config of WM on an existing Ubuntu 18.04 or 16.04 installation (which previously hosted an older WM install), followed by an attempt to import your existing database. Your media should stay in place and your logs, users, and stats should be preserved. **Be advised that this has a far more significant chance of failure and/or corruption of either your database or media or both. Please do not attempt this without (at minimum) a backup and some solid linux experience. You will also likely need to manually edit the database as some model names have changed (particularly queue > what_queue)**
 
 1. [Strongly Recommended] Make a backup of your database: `mysqldump --user [username] -p [database_name] > filename.sql` e.g. `mysqldump --user root -p what_manager2 > what_manager2.sql` (you will need to use your mysql server user and password)
