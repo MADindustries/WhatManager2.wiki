@@ -16,4 +16,5 @@ Make sure you have at least minimal shell-fu and linux-fu. You'll need to know h
 * [[Upgrading WM]]
 
 ### Other pages of interest
+* [[Migrating an existing WM2 installation to WM2 Py3 Django2]]
 * [[Troubleshooting]]
