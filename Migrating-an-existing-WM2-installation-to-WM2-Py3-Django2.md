@@ -42,6 +42,7 @@ This is a clean config of WM on an existing Ubuntu 18.04 or 16.04 installation (
 1. [Optional but recommended] Make a backup of your media folder
 1. Backup your settings.py file(s) for reference later (found in WhatManager2, myanonamouse, bibliotik, qobuz2 folders)
 1. Stop apache: `sudo service apache2 stop`
+1. Install libmysqlclient-dev: `sudo apt install default-libmysqlclient-dev`
 1. Upgrade MySQL-Server and database
       1. Verify that you are eligible to upgrade to mysql 8: [https://dev.mysql.com/doc/refman/8.0/en/upgrade-prerequisites.html](MySQL 8.0 Upgrade Prerequisites)
       1. Change mysql major release version to 8.0: `sudo dpkg-reconfigure mysql-apt-config` and choose `mysql-8.0` for the MySQL Server & Cluster version
@@ -54,6 +55,7 @@ This is a clean config of WM on an existing Ubuntu 18.04 or 16.04 installation (
 1. Pull latest WM2 from repository (cd in WhatManager2 folder and do `git pull`)
 1. Reset and clean repo (very destructive! this will remove everything in the WhatManger2 repo folder that is not part of the repo. make sure you do not have backups in this folder): `git reset --hard` and `git clean -dfx`
 1. Follow steps 4-11 of [[Installing WM Core]]. You can use your old settings files as a reference to fill values in the new settings files. Note that simply replacing the settings files with your old backed up ones will cause issues.
+      * If mysqlclient fails to install during venv creation, you likely need to install the correct version of libmysqlclient-dev from the ubuntu repo rather than the mysql repo
 1. You should now have a working, updated, migrated WM :)
 
 ## Troubleshooting
