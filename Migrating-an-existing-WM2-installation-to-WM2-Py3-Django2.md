@@ -52,7 +52,7 @@ This is a clean config of WM on an existing Ubuntu 18.04 or 16.04 installation (
 1. Remove apache2: `sudo apt remove apache2`
       * Note: If you use apache for hosting anything else on this server, you will not want to remove it. Instead, just make sure that none of the hosts are conflicting with port 80 unless you intend to modify the port that WM uses
 1. Pull latest WM2 from repository (cd in WhatManager2 folder and do `git pull`)
-1. Remove or move existing settings.py files (the ones you definitely should have backed up in a previous step)
+1. Reset hard (very destructive! this will remove everything in the WhatManger2 repo folder that is not part of the repo. make sure you do not have backups in this folder): `git reset --hard` and `git clean -dfx`
 1. Follow steps 4-11 of [[Installing WM Core]]. You can use your old settings files as a reference to fill values in the new settings files. Note that simply replacing the settings files with your old backed up ones will cause issues.
 1. You should now have a working, updated, migrated WM :)
 
