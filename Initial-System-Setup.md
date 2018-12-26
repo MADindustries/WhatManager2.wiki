@@ -1,5 +1,5 @@
 I run WhatManager2 on Ubuntu. It should run on other Linux distributions, but I haven't tested it and you'll be on your own. What you need to run WM out of the box is:
-* A relatively recent Ubuntu distribution. (Tested on 18.04)
+* A relatively recent Ubuntu distribution. (Tested on 18.04 and 16.04)
 * Sudo (root) privileges on the machine.
 * A MySQL or a compatible database installed. Make sure package libmysqlclient-dev is installed first [`sudo apt install libmysqlclient-dev`] and then use the installation instructions here to install mysql-server: https://dev.mysql.com/doc/mysql-apt-repo-quick-guide/en/#apt-repo-fresh-install (use default options: mysql 8, strong  pass encryption)
 * You'll need git if you want to clone the repo directly (recommended). `sudo apt install git` will do.
