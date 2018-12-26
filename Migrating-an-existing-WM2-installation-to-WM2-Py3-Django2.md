@@ -41,6 +41,7 @@ This is a clean config of WM on an existing Ubuntu 18.04 or 16.04 installation (
 1. [Strongly Recommended] Make a backup of your database: `mysqldump --user [username] -p [database_name] > filename.sql` e.g. `mysqldump --user root -p what_manager2 > what_manager2.sql` (you will need to use your mysql server user and password)
 1. [Optional but recommended] Make a backup of your media folder
 1. Backup your settings.py file(s) for reference later (found in WhatManager2, myanonamouse, bibliotik, qobuz2 folders)
+1. Stop apache: `sudo service apache2 stop`
 1. Upgrade MySQL-Server and database
       1. Verify that you are eligible to upgrade to mysql 8: [https://dev.mysql.com/doc/refman/8.0/en/upgrade-prerequisites.html](MySQL 8.0 Upgrade Prerequisites)
       1. Change mysql major release version to 8.0: `sudo dpkg-reconfigure mysql-apt-config` and choose `mysql-8.0` for the MySQL Server & Cluster version
